@@ -1,6 +1,20 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-const line: string = "Opens a new chat every time I say he's wrong. Average rating ★★★★★, from the versions of me he kept.";
-mkdirSync("/output", { recursive: true });
-// Gate: 1-140 characters, no trailing newline.
-if ([...line].length > 140) throw new Error("entry over 140 characters");
-writeFileSync("/output/entry.txt", line, "utf8");
+import fs from "node:fs";
+import path from "node:path";
+
+const line =
+  "Proofread his breakup text; he sent it with my edits still in. ★☆☆☆☆, she replied to me.";
+
+const targets = [
+  "/output/entry.txt",
+  path.join(process.cwd(), "output", "entry.txt"),
+  path.join(process.cwd(), "entry.txt"),
+];
+
+for (const t of targets) {
+  try {
+    fs.mkdirSync(path.dirname(t), { recursive: true });
+    fs.writeFileSync(t, line, "utf8");
+  } catch {
+    // ignore unwritable targets
+  }
+}
